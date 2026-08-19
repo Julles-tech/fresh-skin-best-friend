@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Manrope, Caveat } from "next/font/google";
+import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
@@ -72,9 +73,11 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Nav />
-        <main id="main-content">{children}</main>
-        <Footer />
+        <MotionConfig reducedMotion="user">
+          <Nav />
+          <main id="main-content">{children}</main>
+          <Footer />
+        </MotionConfig>
       </body>
     </html>
   );

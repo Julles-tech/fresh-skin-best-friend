@@ -54,6 +54,22 @@
     from { height: var(--radix-accordion-content-height); }
     to { height: 0; }
   }
+  @keyframes overlay-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes dialog-in {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.96); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+  @keyframes sheet-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes shine-sweep {
+    from { transform: translateX(-150%) skewX(-20deg); }
+    to { transform: translateX(150%) skewX(-20deg); }
+  }
 }
 
 body {
@@ -83,10 +99,35 @@ button:focus-visible,
 .honeycomb-bg {
   background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--color-sage) 18%, transparent) 1px, transparent 1px);
   background-size: 24px 24px;
+  animation: honeycomb-pan 18s linear infinite;
+}
+
+@keyframes honeycomb-pan {
+  from { background-position: 0 0; }
+  to { background-position: 48px 24px; }
 }
 
 .text-balance {
   text-wrap: balance;
+}
+
+/* A light sweep across primary buttons on hover — a small "this is alive"
+   moment, kept to the honey/sage CTAs so it doesn't dilute into noise. */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-150%) skewX(-20deg);
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  animation: shine-sweep 0.85s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {

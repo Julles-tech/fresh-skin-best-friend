@@ -3,25 +3,27 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Card } from "@/components/ui/card";
+import { Reveal } from "@/components/ui/reveal";
+import { TiltCard } from "@/components/ui/tilt-card";
 
 const categories = [
   {
-    title: "Facials",
-    href: "/services#facials",
+    title: "Facial Treatments",
+    href: "/services#facial-treatments",
     blurb: "Custom, enzyme, oxygen infusion, microdermabrasion, and kid-friendly facials — built for your skin, not a menu tier.",
-    range: "$45 – $135",
+    range: "$45 – $171",
   },
   {
-    title: "Green PEEL® Organic Peels",
-    href: "/services#green-peel",
-    blurb: "A 100% herbal peel line for real renewal without harsh acids.",
-    range: "$120 – $175",
+    title: "Organic Skin Peel",
+    href: "/services#organic-skin-peel",
+    blurb: "A 100% herbal Green PEEL® line for real renewal without harsh acids.",
+    range: "$156 – $333",
   },
   {
-    title: "Waxing",
-    href: "/services#waxing",
+    title: "Hair Removal",
+    href: "/services#hair-removal-services",
     blurb: "Brow to Brazilian, hard wax, gentle hands, honest timing advice.",
-    range: "$13 – $83",
+    range: "$14 – $83",
   },
   {
     title: "Bridal Experience",
@@ -47,7 +49,7 @@ export function ServicesOverview() {
   return (
     <section id="services" className="border-b border-ink/10 bg-sand py-20 sm:py-28">
       <Container>
-        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+        <Reveal className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading
             eyebrow="The Menu"
             title="Every way we take care of your skin."
@@ -59,22 +61,26 @@ export function ServicesOverview() {
           >
             View full pricing <ArrowRight className="h-4 w-4" />
           </Link>
-        </div>
+        </Reveal>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((cat) => (
-            <Link key={cat.title} href={cat.href} className="group block h-full">
-              <Card className="flex h-full flex-col justify-between">
-                <div>
-                  <h3 className="font-display text-xl font-medium text-ink">{cat.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{cat.blurb}</p>
-                </div>
-                <div className="mt-6 flex items-center justify-between border-t border-ink/10 pt-4">
-                  <span className="text-sm font-semibold text-sage-dark">{cat.range}</span>
-                  <ArrowRight className="h-4 w-4 text-honey transition-transform group-hover:translate-x-1" />
-                </div>
-              </Card>
-            </Link>
+          {categories.map((cat, i) => (
+            <Reveal key={cat.title} delay={(i % 3) * 0.08} className="h-full">
+              <TiltCard>
+                <Link href={cat.href} className="group block h-full">
+                  <Card className="flex h-full flex-col justify-between">
+                    <div>
+                      <h3 className="font-display text-xl font-medium text-ink">{cat.title}</h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{cat.blurb}</p>
+                    </div>
+                    <div className="mt-6 flex items-center justify-between border-t border-ink/10 pt-4">
+                      <span className="text-sm font-semibold text-sage-dark">{cat.range}</span>
+                      <ArrowRight className="h-4 w-4 text-honey transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </Card>
+                </Link>
+              </TiltCard>
+            </Reveal>
           ))}
         </div>
 

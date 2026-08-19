@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { ScriptNote } from "@/components/ui/script-note";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
+import { Reveal } from "@/components/ui/reveal";
 import { CtaBand } from "@/components/sections/cta-band";
 import { faqs } from "@/lib/data/faq";
 
 export const metadata: Metadata = {
   title: "FAQ",
   description:
-    "Answers to common questions about facials, waxing, memberships, and booking at Herban Skin Bar in Flowood, MS.",
+    "Answers to common questions about facials, waxing, memberships, and booking at Fresh Skin Best Friend in Flowood, MS.",
 };
 
 export default function FaqPage() {
@@ -30,10 +31,12 @@ export default function FaqPage() {
         <Container className="max-w-3xl">
           <Accordion type="single" collapsible className="w-full">
             {faqs.map((item, i) => (
-              <AccordionItem key={item.q} value={`item-${i}`}>
-                <AccordionTrigger>{item.q}</AccordionTrigger>
-                <AccordionContent>{item.a}</AccordionContent>
-              </AccordionItem>
+              <Reveal key={item.q} delay={Math.min(i, 5) * 0.05} y={12}>
+                <AccordionItem value={`item-${i}`}>
+                  <AccordionTrigger>{item.q}</AccordionTrigger>
+                  <AccordionContent>{item.a}</AccordionContent>
+                </AccordionItem>
+              </Reveal>
             ))}
           </Accordion>
         </Container>

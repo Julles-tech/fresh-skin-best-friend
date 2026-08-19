@@ -1,9 +1,8 @@
 export const siteConfig = {
-  legalName: "Herban Skin Bar",
-  tagline: "Your Fresh Skin Best Friend",
+  legalName: "Fresh Skin Best Friend",
+  tagline: "Holistic Esthetics, Rooted in Nature",
   founder: "Jasmine",
-  founderFull: "Jasmine Herban",
-  domain: "herbanskinbar.com",
+  domain: "freshskinbestfriend.com",
   description:
     "Holistic, non-toxic facials, waxing, and organic peels in Flowood, MS — from a licensed esthetician and beekeeper who makes her own raw-honey skincare.",
   phone: "(601) 503-6494",
@@ -25,13 +24,13 @@ export const siteConfig = {
     { day: "Sunday", time: "Closed" },
   ],
   social: {
-    instagram: "https://instagram.com/herbanskinbar",
-    facebook: "https://facebook.com/herbanskinbar",
+    instagram: "https://instagram.com/freshskinbestfriend",
+    facebook: "https://facebook.com/freshskinbestfriend",
   },
-  // TODO: replace with the real Acuity Scheduling owner URL. Set NEXT_PUBLIC_ACUITY_URL
-  // in .env.local — falls back to a mailto so the "Book" CTA is never dead in the meantime.
-  bookingUrl:
-    process.env.NEXT_PUBLIC_ACUITY_URL || "mailto:herbanskinbar@gmail.com?subject=Booking%20Request",
+  // Points at the in-site prototype booking page for now. Swap to the real
+  // Acuity Scheduling owner URL (via NEXT_PUBLIC_ACUITY_URL) when that's
+  // ready — every "Book" CTA site-wide reads from this one value.
+  bookingUrl: process.env.NEXT_PUBLIC_ACUITY_URL || "/book",
 };
 
 export const navLinks = [
@@ -40,9 +39,9 @@ export const navLinks = [
     label: "Services",
     href: "/services",
     menu: [
-      { label: "Facials", href: "/services#facials", blurb: "Custom, enzyme, oxygen & more" },
-      { label: "Green PEEL®", href: "/services#green-peel", blurb: "Organic peel line" },
-      { label: "Waxing", href: "/services#waxing", blurb: "Full-body wax menu" },
+      { label: "Facial Treatments", href: "/services#facial-treatments", blurb: "Custom, enzyme, oxygen & more" },
+      { label: "Hair Removal", href: "/services#hair-removal-services", blurb: "Full-body wax menu" },
+      { label: "Organic Skin Peel", href: "/services#organic-skin-peel", blurb: "Green PEEL® treatments" },
       { label: "View Full Menu", href: "/services", blurb: "Every service, one page" },
     ],
   },
@@ -50,7 +49,6 @@ export const navLinks = [
   { label: "Membership", href: "/membership" },
   { label: "Shop", href: "/shop" },
   { label: "Testimonials", href: "/testimonials" },
-  { label: "Contact", href: "/contact" },
 ] as const;
 
 export const footerLinks = [

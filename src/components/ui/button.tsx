@@ -4,12 +4,12 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold tracking-wide transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2 focus-visible:ring-offset-cream disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold tracking-wide transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2 focus-visible:ring-offset-cream disabled:pointer-events-none disabled:opacity-50 active:scale-[0.97]",
   {
     variants: {
       variant: {
-        primary: "bg-sage text-cream hover:bg-sage-dark active:bg-sage-dark shadow-sm hover:shadow-md hover:-translate-y-0.5",
-        honey: "bg-honey text-ink hover:bg-honey-light shadow-sm hover:shadow-md hover:-translate-y-0.5",
+        primary: "btn-shine bg-sage text-cream hover:bg-sage-dark active:bg-sage-dark shadow-sm hover:shadow-md hover:-translate-y-0.5",
+        honey: "btn-shine bg-honey text-ink hover:bg-honey-light shadow-sm hover:shadow-md hover:-translate-y-0.5",
         outline: "border border-ink/20 text-ink hover:border-sage hover:text-sage-dark",
         ghost: "text-ink hover:text-sage-dark",
         cream: "bg-cream text-ink hover:bg-sand",

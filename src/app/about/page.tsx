@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Leaf, GraduationCap, Hexagon, Sprout } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ScriptNote } from "@/components/ui/script-note";
 import { Badge } from "@/components/ui/badge";
 import { CtaBand } from "@/components/sections/cta-band";
+import { CommunityProgramCard } from "@/components/sections/community-program-card";
+import { Reveal } from "@/components/ui/reveal";
+import { TiltCard } from "@/components/ui/tilt-card";
 import { communityPrograms } from "@/lib/data/testimonials";
 
 export const metadata: Metadata = {
   title: "About Jasmine — Our Story",
   description:
-    "Meet the licensed holistic esthetician and beekeeper behind Herban Skin Bar, a non-toxic skincare studio in Flowood, MS.",
+    "Meet the licensed holistic esthetician and beekeeper behind Fresh Skin Best Friend, a non-toxic skincare studio in Flowood, MS.",
 };
 
 const timeline = [
@@ -26,7 +30,7 @@ const timeline = [
   },
   {
     icon: Sprout,
-    title: "Opened Herban Skin Bar",
+    title: "Opened Fresh Skin Best Friend",
     description: "Built a solo studio around one rule: nothing goes on your skin that Jasmine wouldn't put on her own.",
   },
   {
@@ -50,7 +54,7 @@ export default function AboutPage() {
                 A licensed esthetician. A backyard full of bees. One honest chair.
               </h1>
               <p className="mt-6 max-w-lg text-balance leading-relaxed text-ink-soft sm:text-lg">
-                Herban Skin Bar started with a frustration: most &ldquo;clean
+                Fresh Skin Best Friend started with a frustration: most &ldquo;clean
                 beauty&rdquo; is a marketing label, not a promise. Jasmine
                 built her studio to actually earn that word — from the raw
                 honey she harvests herself to the way she talks you out of
@@ -58,7 +62,19 @@ export default function AboutPage() {
               </p>
               <ScriptNote className="mt-6 block">this is personal for me</ScriptNote>
             </div>
-            <div className="hex-clip aspect-square w-full bg-[linear-gradient(155deg,#7d7d4a_0%,#c68a3e_55%,#8c5a3c_100%)] shadow-[0_20px_60px_rgba(125,125,74,0.25)]" />
+            <Reveal delay={0.1}>
+              <TiltCard>
+                <div className="hex-clip relative aspect-square w-full shadow-[0_20px_60px_rgba(125,125,74,0.25)]">
+                  <Image
+                    src="/images/jasmine-portrait.jpg"
+                    alt="Jasmine, licensed holistic esthetician and founder of Fresh Skin Best Friend"
+                    fill
+                    sizes="(min-width: 1024px) 560px, 480px"
+                    className="object-cover"
+                  />
+                </div>
+              </TiltCard>
+            </Reveal>
           </div>
         </Container>
       </section>
@@ -71,14 +87,16 @@ export default function AboutPage() {
             description="No franchise, no rotating staff — just one esthetician who's been building the same practice since day one."
           />
           <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {timeline.map((step) => (
-              <div key={step.title}>
-                <div className="hex-clip mb-5 flex h-14 w-14 items-center justify-center bg-honey/15 text-clay">
-                  <step.icon className="h-6 w-6" strokeWidth={1.75} />
+            {timeline.map((step, i) => (
+              <Reveal key={step.title} delay={i * 0.1}>
+                <div className="group">
+                  <div className="hex-clip mb-5 flex h-14 w-14 items-center justify-center bg-honey/15 text-clay transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                    <step.icon className="h-6 w-6" strokeWidth={1.75} />
+                  </div>
+                  <h3 className="font-display text-lg font-medium text-ink">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{step.description}</p>
                 </div>
-                <h3 className="font-display text-lg font-medium text-ink">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{step.description}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </Container>
@@ -92,10 +110,16 @@ export default function AboutPage() {
               title="Why clients hand her their skin."
             />
             <div className="mt-8 flex flex-wrap gap-3">
-              <Badge>Licensed Holistic Esthetician</Badge>
-              <Badge>Professional Beekeeper</Badge>
-              <Badge>Green PEEL® Certified</Badge>
-              <Badge>Non-Toxic Formulation Practice</Badge>
+              {[
+                "Licensed Holistic Esthetician",
+                "Professional Beekeeper",
+                "Green PEEL® Certified",
+                "Non-Toxic Formulation Practice",
+              ].map((label, i) => (
+                <Reveal key={label} delay={i * 0.06} y={10}>
+                  <Badge>{label}</Badge>
+                </Reveal>
+              ))}
             </div>
             <p className="mt-6 max-w-lg leading-relaxed text-ink-soft">
               Every ingredient decision — in the treatment room and in Fresh
@@ -105,12 +129,11 @@ export default function AboutPage() {
           </div>
           <div>
             <SectionHeading eyebrow="Beyond the Studio" title="Community & education" />
-            <div className="mt-8 space-y-6">
-              {communityPrograms.map((program) => (
-                <div key={program.name} className="border-l-2 border-honey pl-5">
-                  <h3 className="font-display text-lg font-medium text-ink">{program.name}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{program.description}</p>
-                </div>
+            <div className="mt-8 space-y-4">
+              {communityPrograms.map((program, i) => (
+                <Reveal key={program.name} delay={i * 0.08}>
+                  <CommunityProgramCard {...program} />
+                </Reveal>
               ))}
             </div>
           </div>

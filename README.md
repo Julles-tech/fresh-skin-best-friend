@@ -1,11 +1,12 @@
-# Herban Skin Bar
+# Fresh Skin Best Friend
 
-*Your fresh skin best friend.*
+*Holistic esthetics, rooted in nature.*
 
-The marketing and booking website for Herban Skin Bar, a holistic esthetics
-studio in Flowood, MS run by licensed esthetician and beekeeper Jasmine.
-Clean, non-toxic facials, Green PEEL® organic peels, waxing, a bridal beauty
-program, monthly memberships, and the Fresh Luxe Organics product line.
+The marketing and booking website for Fresh Skin Best Friend, a holistic
+esthetics studio in Flowood, MS run by licensed esthetician and beekeeper
+Jasmine. Clean, non-toxic facials, Green PEEL® organic peels, waxing, a
+bridal beauty program, monthly memberships, and the Fresh Luxe Organics
+product line.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
@@ -57,4 +58,4 @@ first.
 
 ## License
 
-Private/proprietary — all rights reserved, Herban Skin Bar.
+Private/proprietary — all rights reserved, Fresh Skin Best Friend.

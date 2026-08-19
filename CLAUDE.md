@@ -1,13 +1,13 @@
 @AGENTS.md
 
-# Herban Skin Bar — Project Documentation
+# Fresh Skin Best Friend — Project Documentation
 
 ## 1. Project Overview
 
-This is the production marketing/booking website for **Herban Skin Bar**
-(client-facing tagline: *"Fresh Skin Best Friend"*), a solo-operator holistic
-esthetics studio in Flowood, MS run by licensed esthetician and beekeeper
-Jasmine. The site exists to do one thing well: **drive appointment bookings**
+This is the production marketing/booking website for **Fresh Skin Best
+Friend**, a solo-operator holistic esthetics studio in Flowood, MS run by
+licensed esthetician and beekeeper Jasmine. The site exists to do one thing
+well: **drive appointment bookings**
 (via Acuity Scheduling), with secondary goals of selling gift certificates,
 signing up monthly membership clients, and establishing trust for the Bridal
 Experience program.
@@ -33,8 +33,11 @@ content depth, and technical approach.
   sage/honey instead of terracotta, and rounded/organic shapes instead of
   zero-radius hairline rules, specifically to avoid landing on the default.
 - "The hero is a thesis" → the hero opens with the brand's actual thesis
-  statement ("Beauty, rooted in nature, run by your fresh skin best friend")
-  over an ambient 3D honey-drop scene, not a generic stat block.
+  statement ("Beauty, rooted in nature — skincare made by someone who grows
+  what's in it") over an ambient 3D honey-drop scene, not a generic stat
+  block. The headline deliberately avoids restating the brand name itself
+  (which now sits right next to it in the nav logo) in favor of a concrete,
+  differentiating detail — Jasmine harvesting her own honey.
 - "Spend your boldness in one place" → the signature element is the
   handwritten "margin note from Jasmine" motif (`ScriptNote` component, the
   Caveat script face), used sparingly against an otherwise disciplined
@@ -50,10 +53,13 @@ the level of *reasoning*, not literal panel output:
   editorial restraint, soft shadows) blended with "Dark Nature / Calm
   System" cues (organic palette, calm page labels) — the closest fit for a
   holistic, nature-rooted beauty brand.
-- **Logo concept method**: used *Metaphor Fusion* (§3 of the skill) — a
-  honeycomb hexagon (Jasmine's beekeeping) fused with a leaf cut into
-  negative space (the "beauty rooted in nature" philosophy). See
-  `src/components/layout/logo.tsx`.
+- **Logo concept method**: originally used *Metaphor Fusion* (§3 of the
+  skill) — a honeycomb hexagon (Jasmine's beekeeping) fused with a leaf cut
+  into negative space. **Removed per client direction** — the business has
+  no official logo, so `src/components/layout/logo.tsx` now renders a plain
+  text wordmark only. The hexagon motif survives as a background/badge
+  shape (`.hex-clip` in `globals.css`) since that's a generic pattern, not a
+  logo, but the specific hexagon+leaf mark itself is gone from the site.
 - **Color discipline**: one dominant palette (sage/honey/cream/clay), accents
   repeat across every panel/page rather than a rainbow of section-specific
   colors.
@@ -72,7 +78,7 @@ Per the brief, matching belomed.com's mechanics was a hard requirement (not
 its branding, copy, or imagery). What was studied and reproduced, adapted to
 a single-location solo studio instead of a multi-clinic medical group:
 
-| Belomed mechanic | Herban Skin Bar equivalent |
+| Belomed mechanic | Fresh Skin Best Friend equivalent |
 |---|---|
 | Sticky header, transparent → solid/blurred on scroll | `src/components/layout/nav.tsx` — `scrolled` state toggles `bg-cream/40` → `bg-cream/90 backdrop-blur-md` with a shadow, exactly mirroring the reference's elevation change |
 | Expandable "Services" mega-menu | Desktop hover/focus flyout panel with category + one-line blurb per item, closes on route change |
@@ -86,8 +92,8 @@ a single-location solo studio instead of a multi-clinic medical group:
 | Staged/repeating "Book" CTAs | `CtaBand` component reused at the bottom of every page |
 | Card-based modular layout throughout | Same card component (`ui/card.tsx`) reused for products, testimonials, memberships, bridal packages |
 
-Content, copy, palette, logo, and imagery direction are 100% original to
-Herban Skin Bar — nothing was copied from Belo Medical Group's branding.
+Content, copy, palette, and imagery direction are 100% original to
+Fresh Skin Best Friend — nothing was copied from Belo Medical Group's branding.
 
 ## 4. Design System
 
@@ -128,10 +134,12 @@ is a deliberate exception, not an oversight.
   never zero-radius/hairline, to avoid the "broadsheet" AI-default look.
 - Alternating cream/sand section backgrounds for rhythm, echoing the
   reference site's section pacing.
-- **Signature element**: the honeycomb-hexagon logo mark + repeated
-  `.hex-clip` motif (badges, image placeholders, gift-certificate icons) and
-  the handwritten `ScriptNote` asides — the two devices work together as the
-  "one thing this page is remembered by."
+- **Signature element**: the repeated `.hex-clip` honeycomb motif (badges,
+  image placeholders, gift-certificate icons) and the handwritten
+  `ScriptNote`/`HandwrittenNote` asides — the two devices work together as
+  the "one thing this page is remembered by." (An earlier version paired
+  this with a custom hexagon+leaf logo mark; that was removed since the
+  business has no official logo — see §10.)
 
 ## 5. Tech Stack
 
@@ -166,6 +174,44 @@ parallax — atmosphere, not a product demo. It is:
   inside a component body as an impurity violation, so the scene is fully
   reproducible instead of suppressing the rule.
 
+### Cart & service-detail flow
+`/services` is organized into the six categories exactly as the client's
+own booking system lists them — Body Treatment, Eyebrow Services, Facial
+Treatments, Hair Removal Services, Holistic Treatments, and Organic Skin
+Peel Treatments (in that order) — rather than the three broader groupings
+used earlier in the build. Every line item renders as a card
+(`ServiceDetailCard`) that opens a modal with the full description and, for
+categories that have them, an **add-on list specific to that category**
+(e.g. Hair Removal's add-ons include Turmeric Brightening and Vajacial;
+Eyebrow Services' don't). Add-ons are deduplicated as shared constants in
+`services.ts` (the same "Chin Wax +15min $13" object is referenced by four
+different categories' add-on arrays) rather than redefined per category.
+Body Treatment currently has no add-ons — the client's own booking page
+didn't show any for it, which may mean there genuinely aren't any, or just
+that it wasn't screenshotted; worth confirming. The Bridal Experience page
+(`/bridal`) has its own `BridalPackageCard` following the same
+add-ons + live total + "Add to Cart" pattern, sharing `bridalAddOns` (Ear
+Candling, Sideburn Wax) from the same catalog. The modal/card totals update
+live as add-ons are checked, and "Add to Cart" pushes a line item into a
+global cart.
+
+The cart (`src/lib/cart-context.tsx`) is **not React Context** — it's a
+module-level store read via `useSyncExternalStore`, so any component can
+call `useCart()` without a provider wrapping the tree, and it persists to
+`localStorage` (synced across tabs via the `storage` event) so it survives
+navigation between statically-linked pages (some CTAs across the site are
+plain `<a>` tags, not `next/link`, which would otherwise drop in-memory
+state on a full page load). The cart icon lives in the nav (`CartButton` in
+`cart-drawer.tsx`) and opens a side `Sheet` (a Radix-Dialog-based drawer
+primitive, `ui/sheet.tsx`, separate from the centered `ui/dialog.tsx` used
+for service details and the "Beyond the Studio" popups).
+
+"Continue to Booking" in the cart routes to `/book`. `BookingMock` reads
+the same cart store: if it's non-empty, the service dropdown is replaced
+with a read-only summary of the cart's line items (with remove buttons)
+instead of asking the visitor to re-pick a service; submitting the
+prototype form clears the cart, matching what a real checkout would do.
+
 ## 7. Folder Structure
 
 ```
@@ -173,18 +219,20 @@ src/
   app/                     Route segments (App Router)
     page.tsx               Home
     about/, services/, bridal/, membership/, shop/, testimonials/,
-    contact/, faq/         One folder per top-level page
+    contact/, faq/, book/  One folder per top-level page (book/ is the prototype booking flow)
     api/contact/route.ts   Contact form submission handler
     sitemap.ts, robots.ts, icon.tsx, not-found.tsx
     layout.tsx, globals.css
   components/
     layout/                Nav, Footer, Logo
-    ui/                     Design-system primitives (Button, Card, Accordion, etc.)
-    sections/               Page sections reused across routes (Hero, CtaBand, ServiceMenuSection, ContactForm, ...)
+    ui/                     Design-system primitives (Button, Card, Accordion, Dialog, Sheet, etc.)
+    sections/               Page sections reused across routes (Hero, CtaBand, ServiceMenuSection, ServiceDetailCard, CommunityProgramCard, BookingMock, ContactForm, ...)
+    cart/                   CartButton + the cart Sheet drawer
     three/                  R3F hero scene + its lazy-load wrapper
   lib/
     site-config.ts          Business info, nav structure, hours, booking URL
-    data/                   Services, pricing, bridal packages, memberships, products, testimonials, FAQ — all business content lives here, not hardcoded in JSX
+    cart-context.tsx        Global cart store (useSyncExternalStore, not Context — see §6)
+    data/                   Services, add-ons, pricing, bridal packages, memberships, products, testimonials, FAQ — all business content lives here, not hardcoded in JSX
     utils.ts                `cn()` class-merge helper
     use-reduced-motion.ts
 ```
@@ -212,8 +260,10 @@ was invented to keep the site fully populated and should be reviewed/
 replaced before launch:
 
 - **Zip code** (`39232`) — brief gave the street address and city/state only; a plausible Flowood, MS zip was assumed.
-- **Social handles** — `instagram.com/herbanskinbar` and `facebook.com/herbanskinbar` are guessed handles, not confirmed real accounts.
-- **All pricing** in `src/lib/data/services.ts`, `bridal.ts`, `membership.ts`, `products.ts` — built to match the brief's stated ranges ($40–$150 facials, $13–$83 waxing, $250–$375 bridal, $65–$175/mo membership, $50–$500 gift certificates), but exact per-service numbers are placeholders, not Jasmine's real price list.
+- **Social handles** — `instagram.com/freshskinbestfriend` and `facebook.com/freshskinbestfriend` are guessed handles, not confirmed real accounts.
+- **Pricing is now real**, supplied directly by the client and entered exactly as given in `src/lib/data/services.ts`, `bridal.ts`, `membership.ts`, and `products.ts` (gift certificates) — no longer placeholder ranges. Two specific figures were flagged by the client as needing confirmation and were resolved as follows, both noted here for follow-up:
+  - **Oxygen Infusion Facial**: client gave two figures ("$133.54 listed / $127.97 in breakdown"). Used **$133.54** (the "listed" price) since it matches the all-in-price pattern of every other line item; confirm which is correct before launch.
+  - **Full Maintenance Membership** ($175.00): the client's list didn't explicitly repeat "/month" for this tier the way it did for the others. Billed monthly here, consistent with the other three membership tiers — confirm this is correct.
 - **Fresh Luxe Organics product line** — only the flagship Honey Glow Exfoliating Body Finish ($38) was named in the brief; the other four products (Calendula Cream Cleanser, Botanical Clay Mask, Rosehip Facial Oil, Chamomile Toner Mist) were invented to fill out the shop page and need real names/prices/ingredients.
 - **Testimonials** (`src/lib/data/testimonials.ts`) — all five are written placeholders in the brand voice, not real client quotes. Replace with verified quotes (ideally linked to Google/Yelp reviews) before launch.
 - **Press mentions** (`Jackson Free Press`, `Flowood Living Magazine`, `WLBT Mississippi Today`) — the brief claims "real local press coverage" exists, but no specific outlet, article, date, or link was supplied, and none could be verified. These are placeholder outlet names only — replace with actual coverage and links, or remove the section if no coverage exists yet.
@@ -223,11 +273,12 @@ replaced before launch:
 - **Map** — `/contact` has a labeled placeholder box instead of a real embedded map; swap in a Google Maps iframe once ready.
 - **Individual service detail pages were intentionally skipped.** With 25+ line items across Facials/Green PEEL/Waxing, per-service pages would be redundant thin content — the full menu lives on one scannable `/services` page with anchor links instead. Bridal and Membership *do* get their own pages, since those are genuinely distinct programs with their own narrative, tiers, and booking flow.
 - **Gallery/Portfolio page was intentionally skipped** in favor of folding "Press & Community" into `/testimonials` — a literal before/after photo gallery isn't a great fit for facials/waxing (no dramatic before/after the way a med-spa or contractor site would have), and no real photography was supplied to populate one.
-- **All photography is placeholder** — gradient/hex-clipped color blocks stand in for the "warm, sepia-toned, hands-on-face" photography direction described in the brief. Replace every `hex-clip` gradient block and the founder-story portrait slot with real photography before launch.
+- **Most photography is still placeholder** — gradient/hex-clipped color blocks stand in for the "warm, sepia-toned, hands-on-face" photography direction described in the brief on About, Bridal, and Shop. Replace every remaining `hex-clip` gradient block with real photography before launch. **The hero portrait is real** (`public/images/jasmine-portrait.jpg`) — Jasmine's actual headshot, background-cleaned from a supplied flyer crop (the flyer's sage-green arch fill was replaced with the photo's own dark backdrop via a geometric per-row mask in `PIL`/`numpy`, not a hand paint-out) and set inside the site's own arch frame in `hero-portrait.tsx`.
 
 ## 10. Notes on Autonomous Decisions
 
 - Chose **light-only** design over full dark-mode support (§4) — explicit, documented exception per the brief's own allowance.
-- Business name handling: "Herban Skin Bar" is used as the formal brand name (logo, footer, legal/metadata), while "your fresh skin best friend" is woven through as a recurring tagline/voice — reconciling the brief's two given names without inventing a third.
+- Business name handling: the brief listed "Herban Skin Bar" as the formal business name and "Fresh Skin Best Friend" as the client-facing name. Per client direction, the site now uses **"Fresh Skin Best Friend" as the sole brand name** everywhere (logo, nav, footer, page metadata, `siteConfig.legalName`) — "Herban Skin Bar" was removed from all copy. The real contact email (`herbanskinbar@gmail.com`, from the brief) was intentionally left unchanged since it's actual business data, not a brand-name reference; the site domain in metadata was updated to `freshskinbestfriend.com` as a placeholder, and the guessed Instagram/Facebook handles were updated to match.
 - Replaced lucide-react's `Instagram`/`Facebook` icons (removed in the installed package version) with small custom inline SVGs rather than downgrading the icon package.
+- **No custom logo mark.** An initial pass designed a hexagon+leaf mark per the brandkit skill's logo-concepting method; per client direction this was removed everywhere (nav, footer, hero portrait's corner badge, and the favicon, which reused the same leaf glyph) since the business has no official logo. `src/components/layout/logo.tsx` is now a plain text wordmark, and `src/app/icon.tsx` generates a neutral "F" monogram favicon instead of the leaf mark. The `.hex-clip` honeycomb *shape* is kept as a generic decorative motif (badges, image placeholders) since it's a pattern, not a mark.
 - `gh` (GitHub CLI) was not installed in this environment — see the git/deploy instructions in the final summary for what was and wasn't completed.

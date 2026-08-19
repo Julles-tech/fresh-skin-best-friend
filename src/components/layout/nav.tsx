@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
 import { Logo } from "./logo";
 import { Button } from "@/components/ui/button";
+import { CartButton } from "@/components/cart/cart-drawer";
 import { navLinks, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -58,7 +59,7 @@ export function Nav() {
                 href={link.href}
                 onFocus={() => "menu" in link && setOpenMenu(link.label)}
                 className={cn(
-                  "flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-sage/10 hover:text-sage-dark",
+                  "flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-sage/10 hover:text-sage-dark xl:px-4",
                   pathname === link.href && "text-sage-dark"
                 )}
               >
@@ -101,7 +102,8 @@ export function Nav() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-3">
+          <CartButton />
           <Button asChild size="sm" variant="honey" className="hidden sm:inline-flex">
             <a href={siteConfig.bookingUrl}>Book Now</a>
           </Button>

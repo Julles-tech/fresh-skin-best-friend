@@ -19,15 +19,15 @@ export function Footer() {
             <div className="mt-6 flex gap-3">
               <a
                 href={siteConfig.social.instagram}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 text-ink-soft transition-colors hover:border-sage hover:text-sage-dark"
-                aria-label="Herban Skin Bar on Instagram"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 text-ink-soft transition-all duration-300 hover:-translate-y-1 hover:border-sage hover:text-sage-dark hover:shadow-md"
+                aria-label="Fresh Skin Best Friend on Instagram"
               >
                 <InstagramIcon />
               </a>
               <a
                 href={siteConfig.social.facebook}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 text-ink-soft transition-colors hover:border-sage hover:text-sage-dark"
-                aria-label="Herban Skin Bar on Facebook"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 text-ink-soft transition-all duration-300 hover:-translate-y-1 hover:border-sage hover:text-sage-dark hover:shadow-md"
+                aria-label="Fresh Skin Best Friend on Facebook"
               >
                 <FacebookIcon />
               </a>

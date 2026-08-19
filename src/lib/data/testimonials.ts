@@ -43,13 +43,30 @@ export const pressMentions = [
 
 export const communityPrograms = [
   {
-    name: "Youth Beauty Camp",
+    name: "Beauty & the Bees Camp",
     description:
       "A summer series teaching tweens and teens skin basics — hydration, SPF, and how to spot marketing hype — no filler products, no pressure.",
+    details:
+      "Kids leave with a real, kid-safe skincare routine and a little honey-harvesting education along the way. Sessions run in small groups, seasonally — fill out the interest form and Jasmine will reach out with the next available dates.",
+    formUrl: "https://form.jotform.com/262100086094045",
+    formLabel: "Beauty & the Bees Camp Interest Form",
   },
   {
     name: "Corporate Wellness Days",
     description:
       "On-site or in-studio mini-facials and skin-education breaks booked for local offices and teams as a wellness perk.",
+    details:
+      "Built for HR and wellness leads planning a team perk day — mini-facials, skin-education breaks, or a full spa afternoon, on-site or in-studio. Pricing scales with group size and format.",
+    formUrl: "https://form.jotform.com/262100459170044",
+    formLabel: "Corporate Wellness Interest Form",
+  },
+  {
+    name: "Spa Parties",
+    description:
+      "Private group bookings — birthdays, bridal parties, girls' nights — with facials, mini-treatments, and Jasmine's full attention.",
+    details:
+      "Bring your group in for a private studio takeover — birthdays, bridal parties, girls' nights, or just an excuse to get together. Mix and match facials, waxing, and mini-treatments across the group.",
+    formUrl: "https://form.jotform.com/262100682682050",
+    formLabel: "Spa Party Interest Form",
   },
 ];

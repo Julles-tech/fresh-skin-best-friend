@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --color-cream: #f8f4ea;
+  --color-sand: #efe9da;
+  --color-ink: #221f1a;
+  --color-ink-soft: #4a453c;
+  --color-sage: #7d7d4a;
+  --color-sage-dark: #5f5f38;
+  --color-sage-light: #a3a375;
+  --color-honey: #c68a3e;
+  --color-honey-light: #e0b06b;
+  --color-clay: #8c5a3c;
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-manrope);
+  --font-script: var(--font-caveat);
+}
+
+@theme inline {
+  --color-cream: var(--color-cream);
+  --color-sand: var(--color-sand);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-sage: var(--color-sage);
+  --color-sage-dark: var(--color-sage-dark);
+  --color-sage-light: var(--color-sage-light);
+  --color-honey: var(--color-honey);
+  --color-honey-light: var(--color-honey-light);
+  --color-clay: var(--color-clay);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-script: var(--font-script);
+
+  --radius-card: 1.5rem;
+
+  --animate-drift: drift 9s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes drift {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--color-honey-light);
+  color: var(--color-ink);
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-sage);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.hex-clip {
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0% 50%);
+}
+
+/* Honeycomb texture — used sparingly as a section-divider / background motif. */
+.honeycomb-bg {
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--color-sage) 18%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
